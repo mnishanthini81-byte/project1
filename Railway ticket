@@ -1,0 +1,30 @@
+# Railway Ticket Booking System
+
+print("===== Railway Ticket Booking =====")
+
+name = input("Enter Passenger Name: ")
+age = int(input("Enter Age: "))
+source = input("Enter Source Station: ")
+destination = input("Enter Destination Station: ")
+distance = int(input("Enter Distance (in km): "))
+
+# Ticket fare calculation
+fare = distance * 2  # Rs.2 per km
+
+# Discount for senior citizens
+if age >= 60:
+    discount = fare * 0.20
+    fare = fare - discount
+    print("20% Senior Citizen Discount Applied")
+else:
+    print("No Discount")
+
+print("\n===== Ticket =====")
+print("Passenger Name :", name)
+print("Age            :", age)
+print("From           :", source)
+print("To             :", destination)
+print("Distance       :", distance, "km")
+print("Total Fare     : Rs.", fare)
+print("Booking Status : Confirmed")
+print("Thank You! Have a Safe Journey.")
