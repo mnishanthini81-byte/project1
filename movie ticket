@@ -1,0 +1,24 @@
+# Movie Ticket Booking System
+
+print("===== Movie Ticket Booking =====")
+
+movie = input("Enter movie name: ")
+price = 200  # Price per ticket
+
+tickets = int(input("Enter number of tickets: "))
+
+total = price * tickets
+
+print("\n----- Booking Details -----")
+print("Movie Name :", movie)
+print("Ticket Price :", price)
+print("Number of Tickets :", tickets)
+print("Total Amount : ₹", total)
+
+confirm = input("\nConfirm booking (yes/no): ")
+
+if confirm.lower() == "yes":
+    print("Booking Successful!")
+    print("Enjoy your movie!")
+else:
+    print("Booking Cancelled.")
