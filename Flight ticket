@@ -1,0 +1,23 @@
+print("===== FLIGHT TICKET BOOKING SYSTEM =====")
+
+name = input("Enter Passenger Name: ")
+age = int(input("Enter Age: "))
+source = input("Enter Source: ")
+destination = input("Enter Destination: ")
+
+print("\nSelect Class")
+print("1. Economy")
+print("2. Business")
+print("3. First Class")
+
+choice = int(input("Enter your choice (1-3): "))
+distance = float(input("Enter Distance (in km): "))
+
+# Fare calculation
+if choice == 1:
+    rate = 5
+    travel_class = "Economy"
+elif choice == 2:
+    rate = 10
+    travel_class = "Business"
+elif choice == 3:
