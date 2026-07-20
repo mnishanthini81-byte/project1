@@ -1,0 +1,62 @@
+from abc import ABC, abstractmethod
+
+# Abstract Class
+class Person(ABC):
+    def __init__(self, name, age):
+        self.name = name          # Public attribute
+        self._age = age           # Protected attribute
+
+    @abstractmethod
+    def display_role(self):
+        pass
+
+    def show_details(self):
+        print(f"Name: {self.name}")
+        print(f"Age: {self._age}")
+
+
+# Inheritance
+class Student(Person):
+    def __init__(self, name, age, student_id, course):
+        super().__init__(name, age)
+        self.student_id = student_id
+        self.course = course
+
+    def display_role(self):
+        print("Role: Student")
+
+    def study(self):
+        print(f"{self.name} is studying {self.course}.")
+
+
+class Teacher(Person):
+    def __init__(self, name, age, employee_id, subject):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.subject = subject
+
+    def display_role(self):
+        print("Role: Teacher")
+
+    def teach(self):
+        print(f"{self.name} is teaching {self.subject}.")
+
+
+# Polymorphism
+def show_person(person):
+    person.display_role()
+    person.show_details()
+    print("-" * 30)
+
+
+# Main Program
+student = Student("Alice", 20, "S101", "Computer Science")
+teacher = Teacher("Bob", 40, "T201", "Mathematics")
+
+show_person(student)
+student.study()
+
+print()
+
+show_person(teacher)
+teacher.teach()
